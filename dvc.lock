@@ -1,0 +1,49 @@
+schema: '2.0'
+stages:
+  generate_data:
+    cmd: python src/generate_data.py
+    deps:
+    - path: params.yaml
+      hash: md5
+      md5: cbaeb04b2ae3755a3c1c411fbdb5ae87
+      size: 338
+    - path: src/generate_data.py
+      hash: md5
+      md5: 53411fab1047a00b89e4f435a163ee9e
+      size: 5504
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 2986b6908063cd12027b9bc04642fa56.dir
+      size: 2314940
+      nfiles: 5
+  retrain_pipeline:
+    cmd: python src/retrain_pipeline.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 2986b6908063cd12027b9bc04642fa56.dir
+      size: 2314940
+      nfiles: 5
+    - path: params.yaml
+      hash: md5
+      md5: cbaeb04b2ae3755a3c1c411fbdb5ae87
+      size: 338
+    - path: src/drift_detection.py
+      hash: md5
+      md5: e343807d6e014e41f80ebf2a784e709e
+      size: 6570
+    - path: src/retrain_pipeline.py
+      hash: md5
+      md5: 676c8e47de857f284ec4bde5fb55ab49
+      size: 9867
+    - path: src/train.py
+      hash: md5
+      md5: 57b7c389927fceb94a2a4a5a5dbff3b0
+      size: 7910
+    outs:
+    - path: models
+      hash: md5
+      md5: 7ff4938a430e6212e53888aa176fd6fd.dir
+      size: 5594809
+      nfiles: 1

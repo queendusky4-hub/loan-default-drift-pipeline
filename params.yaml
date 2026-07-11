@@ -1,0 +1,24 @@
+seed: 42
+
+data:
+  train_years:
+    - 2021
+    - 2022
+  test_years:
+    - 2023
+    - 2024
+  samples_per_year: 5000
+
+model:
+  type: RandomForestClassifier
+  n_estimators: 200
+  max_depth: 8
+  random_state: 42
+
+drift:
+  psi_threshold: 0.25
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed
+  models: models
