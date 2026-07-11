@@ -1,8 +1,0 @@
-feature,psi,drift_level,threshold_exceeded
-debt_to_income,0.0998,STABLE,False
-annual_income,0.0593,STABLE,False
-missed_payments,0.0549,STABLE,False
-loan_amount,0.026,STABLE,False
-credit_score,0.0168,STABLE,False
-age,0.0058,STABLE,False
-employment_years,0.0021,STABLE,False
